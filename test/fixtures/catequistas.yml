@@ -1,0 +1,15 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nome_completo: MyString
+  telefone: MyString
+  email: MyString
+  ativo: false
+  discarded_at: 2026-05-25 21:08:22
+
+two:
+  nome_completo: MyString
+  telefone: MyString
+  email: MyString
+  ativo: false
+  discarded_at: 2026-05-25 21:08:22

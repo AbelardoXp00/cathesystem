@@ -1,0 +1,2 @@
+module CatequistasHelper
+end

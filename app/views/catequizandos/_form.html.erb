@@ -1,0 +1,169 @@
+<%= form_with(model: catequizando, class: "space-y-8", multipart: true) do |form| %>
+  <% if catequizando.errors.any? %>
+    <div class="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-4 rounded-xl space-y-2">
+      <h2 class="font-bold text-sm"><%= pluralize(catequizando.errors.count, "erro impediu", "erros impediram") %> de salvar este catequizando:</h2>
+      <ul class="list-disc list-inside text-xs space-y-1">
+        <% catequizando.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- Section 1: Dados Pessoais do Catequizando -->
+  <div class="space-y-6">
+    <h3 class="text-lg font-bold text-white border-b border-slate-850 pb-2">1. Dados do Catequizando</h3>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="md:col-span-2">
+        <%= form.label :nome_completo, "Nome Completo", class: "block text-sm font-medium text-slate-350" %>
+        <div class="mt-1">
+          <%= form.text_field :nome_completo, required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :data_nascimento, "Data de Nascimento", class: "block text-sm font-medium text-slate-350" %>
+        <div class="mt-1">
+          <%= form.date_field :data_nascimento, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <%= form.label :identidade, "RG / Certidão de Nascimento", class: "block text-sm font-medium text-slate-350" %>
+        <div class="mt-1">
+          <%= form.text_field :identidade, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :cpf, "CPF", class: "block text-sm font-medium text-slate-350" %>
+        <div class="mt-1">
+          <%= form.text_field :cpf, placeholder: "000.000.000-00", class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <div>
+        <%= form.label :turma_id, "Turma para Matrícula", class: "block text-sm font-medium text-slate-350" %>
+        <div class="mt-1">
+          <% current_turma = catequizando.matriculas.find_by(status: 'ativo')&.turma_id %>
+          <%= form.select :turma_id, options_from_collection_for_select(@turmas, :id, :nome, current_turma), { include_blank: "Não matriculado atualmente / Sem turma" }, class: "block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :condicoes_especiais, "Condições Especiais / Observações de Saúde", class: "block text-sm font-medium text-slate-350" %>
+        <div class="mt-1">
+          <%= form.text_field :condicoes_especiais, placeholder: "Ex: Autismo, TDAH, Alergia alimentar, PCD...", class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+        <p class="text-xs text-slate-500 mt-1">Deixe em branco se não houver necessidades especiais.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 2: Sacramentos -->
+  <div class="space-y-4">
+    <h3 class="text-lg font-bold text-white border-b border-slate-850 pb-2">2. Sacramentos Recebidos</h3>
+    <div class="flex flex-wrap gap-6 pt-2">
+      <div class="flex items-center">
+        <%= form.check_box :batismo, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-slate-800 rounded bg-slate-950" %>
+        <%= form.label :batismo, "Já é Batizado(a)", class: "ml-2 text-sm font-semibold text-slate-300" %>
+      </div>
+
+      <div class="flex items-center">
+        <%= form.check_box :eucaristia, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-slate-800 rounded bg-slate-950" %>
+        <%= form.label :eucaristia, "Já fez a Primeira Eucaristia", class: "ml-2 text-sm font-semibold text-slate-300" %>
+      </div>
+
+      <div class="flex items-center">
+        <%= form.check_box :crisma, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-slate-800 rounded bg-slate-950" %>
+        <%= form.label :crisma, "Já fez o Crisma", class: "ml-2 text-sm font-semibold text-slate-300" %>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 3: Anexos / Uploads -->
+  <div class="space-y-6">
+    <h3 class="text-lg font-bold text-white border-b border-slate-850 pb-2">3. Arquivos e Documentos</h3>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div>
+        <%= form.label :foto_perfil, "Foto de Perfil", class: "block text-sm font-semibold text-slate-350" %>
+        <div class="mt-2">
+          <%= form.file_field :foto_perfil, accept: "image/*", class: "block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-yellow-500 file:text-slate-950 hover:file:bg-yellow-400 file:cursor-pointer" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :documentos_pessoais, "Documentos Pessoais (RG, Certidões)", class: "block text-sm font-semibold text-slate-350" %>
+        <div class="mt-2">
+          <%= form.file_field :documentos_pessoais, multiple: true, class: "block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-750 file:cursor-pointer" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :certificados_sacramentos, "Certificados de Sacramentos", class: "block text-sm font-semibold text-slate-350" %>
+        <div class="mt-2">
+          <%= form.file_field :certificados_sacramentos, multiple: true, class: "block w-full text-xs text-slate-400 file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-xs file:font-semibold file:bg-slate-800 file:text-slate-200 hover:file:bg-slate-750 file:cursor-pointer" %>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Section 4: Responsáveis (Nested Forms) -->
+  <div class="space-y-6">
+    <div class="border-t border-slate-850 pt-6">
+      <h3 class="text-lg font-bold text-white mb-2">4. Dados dos Responsáveis</h3>
+      <p class="text-xs text-slate-400 mb-4">Insira os dados do Pai, Mãe ou Tutor. Deixe os blocos totalmente em branco se não houver um segundo responsável.</p>
+      
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <%= form.fields_for :responsaveis do |resp_form| %>
+          <div class="p-5 bg-slate-900 border border-slate-800 rounded-xl space-y-4 relative">
+            <div class="flex justify-between items-center border-b border-slate-850 pb-2">
+              <span class="text-sm font-bold text-yellow-500">Dados do Responsável</span>
+              <% if resp_form.object.persisted? %>
+                <div class="flex items-center gap-2">
+                  <%= resp_form.check_box :_destroy, class: "rounded bg-slate-950 text-rose-500 focus:ring-rose-500 border-slate-800 h-4 w-4" %>
+                  <%= resp_form.label :_destroy, "Remover Responsável", class: "text-xs text-rose-450 font-bold" %>
+                </div>
+              <% end %>
+            </div>
+            
+            <div class="space-y-3 text-sm">
+              <div>
+                <%= resp_form.label :nome_completo, "Nome Completo", class: "block text-xs font-semibold text-slate-400" %>
+                <%= resp_form.text_field :nome_completo, class: "mt-1 appearance-none block w-full px-3 py-1.5 border border-slate-800 rounded-lg bg-slate-950 text-white text-sm focus:outline-none focus:ring-yellow-500 focus:border-yellow-500" %>
+              </div>
+              
+              <div class="grid grid-cols-2 gap-4">
+                <div>
+                  <%= resp_form.label :parentesco, "Grau de Parentesco", class: "block text-xs font-semibold text-slate-400" %>
+                  <%= resp_form.select :parentesco, ["Mãe", "Pai", "Avó", "Avô", "Tio", "Tia", "Madrasta", "Padrasto", "Tutor(a) Legal", "Outro"], { include_blank: "Selecione..." }, { class: "mt-1 block w-full px-3 py-1.5 border border-slate-800 rounded-lg bg-slate-950 text-white text-sm focus:outline-none focus:ring-yellow-500" } %>
+                </div>
+                
+                <div>
+                  <%= resp_form.label :telefone, "Telefone", class: "block text-xs font-semibold text-slate-400" %>
+                  <%= resp_form.text_field :telefone, placeholder: "(00) 00000-0000", class: "mt-1 appearance-none block w-full px-3 py-1.5 border border-slate-800 rounded-lg bg-slate-950 text-white text-sm focus:outline-none" %>
+                </div>
+              </div>
+
+              <div>
+                <%= resp_form.label :cpf, "CPF", class: "block text-xs font-semibold text-slate-400" %>
+                <%= resp_form.text_field :cpf, placeholder: "000.000.000-00", class: "mt-1 appearance-none block w-full px-3 py-1.5 border border-slate-800 rounded-lg bg-slate-950 text-white text-sm focus:outline-none" %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-4 pt-6 border-t border-slate-850">
+    <%= form.submit "Salvar Catequizando", class: "px-5 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold rounded-lg transition cursor-pointer" %>
+    <%= link_to "Cancelar", catequizandos_path, class: "px-5 py-2.5 border border-slate-850 hover:bg-slate-950 text-slate-300 font-bold rounded-lg transition" %>
+  </div>
+<% end %>

@@ -1,0 +1,63 @@
+<div class="space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-white">Catequistas</h1>
+      <p class="text-slate-400 mt-1">Gerenciamento de catequistas voluntários da paróquia.</p>
+    </div>
+    <%= link_to new_catequista_path, class: "inline-flex items-center gap-2 px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold rounded-lg transition" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+      </svg>
+      Novo Catequista
+    <% end %>
+  </div>
+
+  <div class="bg-slate-950 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+    <% if @catequistas.any? %>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="border-b border-slate-850 text-slate-400 text-xs font-semibold uppercase tracking-wider bg-slate-950/50">
+              <th class="p-4 md:p-6">Nome Completo</th>
+              <th class="p-4 md:p-6">Telefone</th>
+              <th class="p-4 md:p-6">E-mail</th>
+              <th class="p-4 md:p-6">Status</th>
+              <th class="p-4 md:p-6 text-right">Ações</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-850 text-slate-300 text-sm">
+            <% @catequistas.each do |catequista| %>
+              <tr class="hover:bg-slate-900/50 transition">
+                <td class="p-4 md:p-6 font-semibold text-white">
+                  <%= link_to catequista.nome_completo, catequista_path(catequista), class: "hover:text-yellow-500" %>
+                </td>
+                <td class="p-4 md:p-6"><%= catequista.telefone %></td>
+                <td class="p-4 md:p-6"><%= catequista.email %></td>
+                <td class="p-4 md:p-6">
+                  <% if catequista.ativo? %>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                      Ativo
+                    </span>
+                  <% else %>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-800 text-slate-400 border border-slate-700">
+                      Inativo
+                    </span>
+                  <% end %>
+                </td>
+                <td class="p-4 md:p-6 text-right space-x-2">
+                  <%= link_to "Ver", catequista_path(catequista), class: "text-slate-400 hover:text-white transition font-medium" %>
+                  <%= link_to "Editar", edit_catequista_path(catequista), class: "text-yellow-500 hover:text-yellow-400 transition font-medium" %>
+                  <%= button_to "Desativar", discard_catequista_path(catequista), method: :patch, data: { confirm: "Tem certeza que deseja desativar este catequista?" }, class: "inline text-rose-500 hover:text-rose-400 transition font-medium bg-transparent border-0 p-0 cursor-pointer" %>
+                </td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    <% else %>
+      <div class="p-12 text-center text-slate-500">
+        Nenhum catequista cadastrado.
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -1,0 +1,46 @@
+<div class="min-h-screen flex items-center justify-center bg-slate-900 w-full px-4">
+  <div class="max-w-md w-full space-y-8 bg-slate-950 p-8 rounded-2xl border border-slate-800 shadow-2xl">
+    <div class="text-center">
+      <span class="text-5xl text-yellow-500 font-bold select-none">✠</span>
+      <h2 class="mt-4 text-3xl font-bold tracking-tight text-white">CatheSystem</h2>
+      <p class="mt-2 text-sm text-slate-400">Paróquia Católica - Painel da Coordenação</p>
+    </div>
+
+    <%= form_for(resource, as: resource_name, url: session_path(resource_name), html: { class: "mt-8 space-y-6" }) do |f| %>
+      <div class="space-y-4">
+        <div>
+          <%= f.label :email, "E-mail", class: "block text-sm font-medium text-slate-300" %>
+          <div class="mt-1">
+            <%= f.email_field :email, autofocus: true, autocomplete: "email", required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-850 rounded-lg bg-slate-900 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+          </div>
+        </div>
+
+        <div>
+          <%= f.label :password, "Senha", class: "block text-sm font-medium text-slate-300" %>
+          <div class="mt-1">
+            <%= f.password_field :password, autocomplete: "current-password", required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-850 rounded-lg bg-slate-900 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between">
+        <% if devise_mapping.rememberable? %>
+          <div class="flex items-center">
+            <%= f.check_box :remember_me, class: "h-4 w-4 text-yellow-500 focus:ring-yellow-500 border-slate-800 rounded bg-slate-900" %>
+            <%= f.label :remember_me, "Lembrar-me", class: "ml-2 block text-sm text-slate-400" %>
+          </div>
+        <% end %>
+
+        <div class="text-sm">
+          <%- if devise_mapping.recoverable? && controller_name != 'passwords' && controller_name != 'registrations' %>
+            <%= link_to "Esqueceu a senha?", new_password_path(resource_name), class: "font-medium text-yellow-500 hover:text-yellow-400" %>
+          <% end -%>
+        </div>
+      </div>
+
+      <div>
+        <%= f.submit "Entrar no Sistema", class: "group relative w-full flex justify-center py-2.5 px-4 border border-transparent text-sm font-bold rounded-lg text-slate-950 bg-yellow-500 hover:bg-yellow-400 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-500 transition cursor-pointer" %>
+      </div>
+    <% end %>
+  </div>
+</div>

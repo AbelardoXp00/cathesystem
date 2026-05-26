@@ -1,0 +1,104 @@
+<div class="max-w-5xl mx-auto space-y-6">
+  <div>
+    <%= link_to turmas_path, class: "inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white transition font-medium mb-2" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Voltar para Lista
+    <% end %>
+    
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <h1 class="text-3xl font-bold text-white"><%= @turma.nome %></h1>
+        <p class="text-slate-400 mt-1">Detalhes da Turma de Catequese</p>
+      </div>
+      <div class="flex gap-3">
+        <%= link_to "Editar Turma", edit_turma_path(@turma), class: "px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold rounded-lg transition" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    <!-- Info Column (4 cols) -->
+    <div class="lg:col-span-4 bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-6">
+      <div>
+        <h3 class="text-lg font-bold text-white border-b border-slate-850 pb-2">Dados da Turma</h3>
+        <div class="mt-4 space-y-3">
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase block">Horário</span>
+            <span class="text-slate-200 font-semibold"><%= @turma.horario %></span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase block">Ano Letivo</span>
+            <span class="text-slate-200 font-semibold"><%= @turma.ano_letivo %></span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase block">Catequista Designado</span>
+            <% if @turma.catequista %>
+              <%= link_to @turma.catequista.nome_completo, catequista_path(@turma.catequista), class: "text-yellow-500 hover:underline font-semibold block mt-1" %>
+              <span class="text-xs text-slate-400 block mt-0.5"><%= @turma.catequista.telefone %></span>
+            <% else %>
+              <span class="text-slate-500 italic block mt-1">Nenhum catequista designado</span>
+            <% end %>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Students Column (8 cols) -->
+    <div class="lg:col-span-8 bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between border-b border-slate-850 pb-2">
+        <h3 class="text-lg font-bold text-white">Alunos Matriculados</h3>
+        <span class="text-xs font-semibold bg-slate-800 text-slate-350 px-2.5 py-1 rounded-full"><%= @matriculas.count %> alunos</span>
+      </div>
+
+      <% if @matriculas.any? %>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="border-b border-slate-850 text-slate-400 text-xs font-semibold uppercase bg-slate-950/50">
+                <th class="p-3">Nome</th>
+                <th class="p-3">Idade</th>
+                <th class="p-3">Sacramentos</th>
+                <th class="p-3 text-right">Ações</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-850 text-slate-300 text-sm">
+              <% @matriculas.each do |matricula| %>
+                <% student = matricula.catequizando %>
+                <tr class="hover:bg-slate-900/30 transition">
+                  <td class="p-3 font-semibold text-white">
+                    <%= link_to student.nome_completo, catequizando_path(student), class: "hover:text-yellow-500" %>
+                    <% if student.condicoes_especiais.present? %>
+                      <span class="inline-block ml-1 text-xs px-1.5 py-0.2 bg-amber-500/10 text-amber-500 border border-amber-500/20 rounded font-normal">Atenção</span>
+                    <% end %>
+                  </td>
+                  <td class="p-3">
+                    <% if student.data_nascimento %>
+                      <%= ((Time.zone.now - student.data_nascimento.to_time) / 1.year.seconds).floor %> anos
+                    <% else %>
+                      -
+                    <% end %>
+                  </td>
+                  <td class="p-3">
+                    <div class="flex gap-1">
+                      <span class="text-xs px-1.5 py-0.2 rounded font-semibold <%= student.batismo? ? 'bg-blue-500/10 text-blue-400 border border-blue-500/20' : 'bg-slate-900 text-slate-600 border border-slate-850' %>">Bat</span>
+                      <span class="text-xs px-1.5 py-0.2 rounded font-semibold <%= student.eucaristia? ? 'bg-yellow-500/10 text-yellow-400 border border-yellow-500/20' : 'bg-slate-900 text-slate-600 border border-slate-850' %>">Euc</span>
+                      <span class="text-xs px-1.5 py-0.2 rounded font-semibold <%= student.crisma? ? 'bg-purple-500/10 text-purple-400 border border-purple-500/20' : 'bg-slate-900 text-slate-600 border border-slate-850' %>">Cri</span>
+                    </div>
+                  </td>
+                  <td class="p-3 text-right space-x-2">
+                    <%= link_to "Ficha", catequizando_path(student), class: "text-slate-400 hover:text-white transition font-medium" %>
+                    <%= link_to "Docs", documentos_catequizando_path(student), class: "text-yellow-500 hover:text-yellow-400 transition font-medium" %>
+                  </td>
+                </tr>
+              <% end %>
+            </tbody>
+          </table>
+        </div>
+      <% else %>
+        <p class="text-slate-500 text-sm py-4 text-center">Nenhum aluno matriculado nesta turma ainda.</p>
+      <% end %>
+    </div>
+  </div>
+</div>

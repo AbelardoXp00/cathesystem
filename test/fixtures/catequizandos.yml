@@ -1,0 +1,23 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  nome_completo: MyString
+  data_nascimento: 2026-05-25
+  identidade: MyString
+  cpf: MyString
+  condicoes_especiais: MyText
+  batismo: false
+  eucaristia: false
+  crisma: false
+  discarded_at: 2026-05-25 21:08:23
+
+two:
+  nome_completo: MyString
+  data_nascimento: 2026-05-25
+  identidade: MyString
+  cpf: MyString
+  condicoes_especiais: MyText
+  batismo: false
+  eucaristia: false
+  crisma: false
+  discarded_at: 2026-05-25 21:08:23

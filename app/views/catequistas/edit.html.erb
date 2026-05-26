@@ -1,0 +1,16 @@
+<div class="max-w-2xl mx-auto space-y-6">
+  <div>
+    <%= link_to catequistas_path, class: "inline-flex items-center gap-1 text-sm text-slate-400 hover:text-white transition font-medium mb-2" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg>
+      Voltar para Lista
+    <% end %>
+    <h1 class="text-3xl font-bold text-white font-['Outfit']">Editar Catequista</h1>
+    <p class="text-slate-400 mt-1">Atualize as informações do voluntário.</p>
+  </div>
+
+  <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl">
+    <%= render "form", catequista: @catequista %>
+  </div>
+</div>

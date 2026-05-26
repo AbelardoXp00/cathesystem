@@ -1,0 +1,56 @@
+<%= form_with(model: evento, class: "space-y-6") do |form| %>
+  <% if evento.errors.any? %>
+    <div class="bg-rose-500/10 border border-rose-500/20 text-rose-400 p-4 rounded-xl space-y-2">
+      <h2 class="font-bold text-sm"><%= pluralize(evento.errors.count, "erro impediu", "erros impediram") %> de salvar este evento:</h2>
+      <ul class="list-disc list-inside text-xs space-y-1">
+        <% evento.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <div class="space-y-4">
+    <div>
+      <%= form.label :titulo, "Título do Evento", class: "block text-sm font-medium text-slate-300" %>
+      <div class="mt-1">
+        <%= form.text_field :titulo, placeholder: "Ex: Retiro, Missa de Envio, etc.", required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+      </div>
+    </div>
+
+    <div>
+      <%= form.label :descricao, "Descrição", class: "block text-sm font-medium text-slate-300" %>
+      <div class="mt-1">
+        <%= form.text_area :descricao, rows: 4, placeholder: "Detalhes do evento...", class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div>
+        <%= form.label :data_inicio, "Data e Horário de Início", class: "block text-sm font-medium text-slate-300" %>
+        <div class="mt-1">
+          <%= form.datetime_field :data_inicio, required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-550 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :data_fim, "Data e Horário de Término", class: "block text-sm font-medium text-slate-300" %>
+        <div class="mt-1">
+          <%= form.datetime_field :data_fim, required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-550 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <%= form.label :local, "Local", class: "block text-sm font-medium text-slate-300" %>
+      <div class="mt-1">
+        <%= form.text_field :local, placeholder: "Ex: Centro Pastoral, Igreja Matriz...", required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+      </div>
+    </div>
+  </div>
+
+  <div class="flex gap-4 pt-4 border-t border-slate-850">
+    <%= form.submit "Salvar Evento", class: "px-4 py-2 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold rounded-lg transition cursor-pointer" %>
+    <%= link_to "Cancelar", eventos_path, class: "px-4 py-2 border border-slate-850 hover:bg-slate-950 text-slate-300 font-bold rounded-lg transition" %>
+  </div>
+<% end %>

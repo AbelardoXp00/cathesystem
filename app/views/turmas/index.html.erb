@@ -1,0 +1,76 @@
+<div class="space-y-6">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+    <div>
+      <h1 class="text-3xl font-bold text-white">Turmas</h1>
+      <p class="text-slate-400 mt-1">Gerenciamento das turmas de catequese paroquiais.</p>
+    </div>
+    <%= link_to new_turma_path, class: "inline-flex items-center gap-2 px-4 py-2.5 bg-yellow-500 hover:bg-yellow-400 text-slate-950 font-bold rounded-lg transition" do %>
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+        <path fill-rule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clip-rule="evenodd" />
+      </svg>
+      Nova Turma
+    <% end %>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <% if @turmas.any? %>
+      <% @turmas.each do |turma| %>
+        <div class="bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl flex flex-col justify-between hover:border-slate-700 transition duration-300">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="text-lg font-bold text-white hover:text-yellow-500 transition">
+                  <%= link_to turma.nome, turma_path(turma) %>
+                </h3>
+                <span class="text-xs bg-slate-900 border border-slate-850 px-2 py-0.5 rounded text-slate-400 font-semibold mt-1 inline-block">
+                  Ano Letivo: <%= turma.ano_letivo %>
+                </span>
+              </div>
+            </div>
+
+            <div class="space-y-2 text-sm text-slate-350">
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd" />
+                </svg>
+                <span>Horário: <strong><%= turma.horario %></strong></span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-6-3a2 2 0 11-4 0 2 2 0 014 0zm-2 4a5 5 0 00-4.546 2.916A5.986 5.986 0 0010 16a5.986 5.986 0 004.546-2.084A5 5 0 0010 11z" clip-rule="evenodd" />
+                </svg>
+                <span>
+                  Catequista: 
+                  <% if turma.catequista %>
+                    <strong class="text-white"><%= turma.catequista.nome_completo %></strong>
+                  <% else %>
+                    <span class="text-slate-500 italic">Não designado</span>
+                  <% end %>
+                </span>
+              </div>
+              <div class="flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4.5 w-4.5 text-yellow-500" viewBox="0 0 20 20" fill="currentColor">
+                  <path d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" />
+                  <path fill-rule="evenodd" d="M4 5a2 2 0 012-2 3 3 0 003 3h2a3 3 0 003-3 2 2 0 012 2v11a2 2 0 01-2 2H6a2 2 0 01-2-2V5zm3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3zm-3 4a1 1 0 000 2h.01a1 1 0 100-2H7zm3 0a1 1 0 000 2h3a1 1 0 100-2h-3z" clip-rule="evenodd" />
+                </svg>
+                <span>Alunos matriculados: <strong><%= turma.catequizandos.kept.count %></strong></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-850 flex justify-between items-center">
+            <%= link_to "Ver Detalhes", turma_path(turma), class: "text-slate-400 hover:text-white font-semibold text-sm transition" %>
+            <div class="flex gap-3">
+              <%= link_to "Editar", edit_turma_path(turma), class: "text-yellow-500 hover:text-yellow-400 font-semibold text-sm transition" %>
+              <%= button_to "Arquivar", discard_turma_path(turma), method: :patch, data: { confirm: "Deseja arquivar esta turma?" }, class: "text-rose-500 hover:text-rose-400 font-semibold text-sm transition bg-transparent border-0 p-0 cursor-pointer" %>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    <% else %>
+      <div class="col-span-full bg-slate-950 border border-slate-800 rounded-2xl p-12 text-center text-slate-500">
+        Nenhuma turma cadastrada.
+      </div>
+    <% end %>
+  </div>
+</div>

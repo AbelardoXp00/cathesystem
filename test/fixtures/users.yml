@@ -1,0 +1,9 @@
+one:
+  email: coordinator1@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  nome: "Coordenador Um"
+
+two:
+  email: coordinator2@example.com
+  encrypted_password: <%= Devise::Encryptor.digest(User, 'password123') %>
+  nome: "Coordenador Dois"
