@@ -99,6 +99,22 @@
             </svg>
             Eventos
           <% end %>
+
+          <%= link_to archives_path, class: "flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition #{params[:controller] == 'archives' ? 'bg-yellow-500 text-slate-950 shadow-lg shadow-yellow-500/10' : 'text-slate-300 hover:bg-slate-900 hover:text-white'}" do %>
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd" />
+            </svg>
+            Lixeira
+          <% end %>
+
+          <% if current_user.admin? %>
+            <%= link_to admin_root_path, class: "flex items-center gap-3 px-4 py-3 rounded-lg font-medium transition #{params[:controller].to_s.start_with?('admin/') ? 'bg-yellow-500 text-slate-950 shadow-lg shadow-yellow-500/10' : 'text-yellow-500 hover:bg-slate-900 hover:text-yellow-400'}" do %>
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                <path fill-rule="evenodd" d="M2.166 4.9L9.03 1.62a1 1 0 01.94 0l6.863 3.28a1 1 0 01.55.9v4.28c0 4.14-2.822 7.82-6.863 9.38a1 1 0 01-.787 0C5.158 17.9 2.336 14.22 2.336 10.1V5.8a1 1 0 01.55-.9zM9 11a1 1 0 100-2 1 1 0 000 2zm1-5a1 1 0 10-2 0v2a1 1 0 102 0V6z" clip-rule="evenodd" />
+              </svg>
+              Painel Adm
+            <% end %>
+          <% end %>
         </nav>
 
         <!-- User profile area / Logout -->

@@ -29,8 +29,12 @@
             <span class="text-slate-200 font-semibold"><%= @turma.horario %></span>
           </div>
           <div>
-            <span class="text-xs font-semibold text-slate-500 uppercase block">Ano Letivo</span>
+            <span class="text-xs font-semibold text-slate-500 uppercase block">Catequese</span>
             <span class="text-slate-200 font-semibold"><%= @turma.ano_letivo %></span>
+          </div>
+          <div>
+            <span class="text-xs font-semibold text-slate-500 uppercase block">Sala</span>
+            <span class="text-slate-200 font-semibold"><%= @turma.sala.presence || "Não definida" %></span>
           </div>
           <div>
             <span class="text-xs font-semibold text-slate-500 uppercase block">Catequista Designado</span>
@@ -48,8 +52,8 @@
     <!-- Students Column (8 cols) -->
     <div class="lg:col-span-8 bg-slate-950 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-4">
       <div class="flex items-center justify-between border-b border-slate-850 pb-2">
-        <h3 class="text-lg font-bold text-white">Alunos Matriculados</h3>
-        <span class="text-xs font-semibold bg-slate-800 text-slate-350 px-2.5 py-1 rounded-full"><%= @matriculas.count %> alunos</span>
+        <h3 class="text-lg font-bold text-white">Catequizandos Matriculados</h3>
+        <span class="text-xs font-semibold bg-slate-800 text-slate-350 px-2.5 py-1 rounded-full"><%= @matriculas.count %> catequizandos</span>
       </div>
 
       <% if @matriculas.any? %>
@@ -97,7 +101,7 @@
           </table>
         </div>
       <% else %>
-        <p class="text-slate-500 text-sm py-4 text-center">Nenhum aluno matriculado nesta turma ainda.</p>
+        <p class="text-slate-500 text-sm py-4 text-center">Nenhum catequizando matriculado nesta turma ainda.</p>
       <% end %>
     </div>
   </div>

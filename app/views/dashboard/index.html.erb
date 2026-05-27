@@ -7,7 +7,7 @@
     </div>
     <div class="flex items-center gap-3">
       <span class="px-3 py-1 bg-slate-800 text-slate-300 rounded-full text-xs font-semibold border border-slate-700">
-        Ano Letivo: <%= Time.current.year %>
+        Catequese: <%= Time.current.year %>
       </span>
     </div>
   </div>
@@ -31,7 +31,7 @@
         </div>
         <div class="mt-4">
           <h3 class="text-4xl font-bold text-white"><%= @total_catequizandos %></h3>
-          <p class="text-slate-400 text-sm mt-1">Alunos cadastrados e ativos</p>
+          <p class="text-slate-400 text-sm mt-1">Catequizandos cadastrados e ativos</p>
         </div>
       </div>
     </div>
@@ -73,7 +73,7 @@
         </div>
         <div class="mt-4">
           <h3 class="text-4xl font-bold <%= @catequizandos_especiais.any? ? 'text-amber-500' : 'text-white' %>"><%= @catequizandos_especiais.count %></h3>
-          <p class="text-slate-400 text-sm mt-1">Alunos com condições especiais (TEA, TDAH, etc.)</p>
+          <p class="text-slate-400 text-sm mt-1">Catequizandos com condições especiais (TEA, TDAH, etc.)</p>
         </div>
       </div>
     </div>
@@ -141,7 +141,7 @@
           </svg>
           <h2 class="text-xl font-bold text-white">Ficha de Atenção</h2>
         </div>
-        <span class="text-xs font-semibold bg-amber-500/10 text-amber-500 px-2.5 py-1 rounded-full"><%= @catequizandos_especiais.count %> alunos</span>
+        <span class="text-xs font-semibold bg-amber-500/10 text-amber-500 px-2.5 py-1 rounded-full"><%= @catequizandos_especiais.count %> catequizandos</span>
       </div>
 
       <div class="mt-6 space-y-4">
@@ -165,7 +165,7 @@
           <% end %>
         <% else %>
           <div class="text-center py-8 text-slate-500">
-            Nenhum aluno com necessidade de atenção especial cadastrado.
+            Nenhum catequizando com necessidade de atenção especial cadastrado.
           </div>
         <% end %>
       </div>

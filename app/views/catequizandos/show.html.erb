@@ -50,7 +50,7 @@
           <div>
             <span class="text-xs font-semibold text-slate-500 uppercase block">Data de Nascimento</span>
             <span class="text-slate-200 font-semibold mt-1 block">
-              <%= @catequizando.data_nascimento ? l(@catequizando.data_nascimento, format: :default) : "Não informada" %>
+              <%= @catequizando.data_nascimento ? @catequizando.data_nascimento.strftime("%d/%m/%Y") : "Não informada" %>
               <% if @catequizando.data_nascimento %>
                 <span class="text-slate-400 font-normal">(<%= ((Time.zone.now - @catequizando.data_nascimento.to_time) / 1.year.seconds).floor %> anos)</span>
               <% end %>

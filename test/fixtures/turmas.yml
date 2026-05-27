@@ -1,15 +1,20 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
-
 one:
-  nome: MyString
-  horario: MyString
-  ano_letivo: 1
+  nome: "Turma de Eucaristia"
+  horario: "Sábado 09:00"
+  ano_letivo: 2026
   catequista: one
-  discarded_at: 2026-05-25 21:08:25
+  sala: "Sala 01"
 
 two:
-  nome: MyString
-  horario: MyString
-  ano_letivo: 1
+  nome: "Turma de Crisma"
+  horario: "Sábado 10:30"
+  ano_letivo: 2026
   catequista: two
-  discarded_at: 2026-05-25 21:08:25
+  sala: "Sala 02"
+
+turma_active:
+  nome: "Catequese Sabado"
+  horario: "Sábado 09:00"
+  ano_letivo: 2026
+  catequista: one
+  sala: "Sala 03"

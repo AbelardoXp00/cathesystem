@@ -4,6 +4,10 @@ class Evento < ApplicationRecord
   validates :titulo, :data_inicio, :data_fim, :local, presence: true
   validate :data_fim_after_data_inicio
 
+  def passou?
+    data_inicio < Time.current
+  end
+
   private
 
   def data_fim_after_data_inicio

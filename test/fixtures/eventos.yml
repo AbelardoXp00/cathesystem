@@ -1,17 +1,13 @@
-# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+future_event:
+  titulo: "Encontro de Jovens Futuro"
+  descricao: "Missa e louvor"
+  data_inicio: <%= Time.current + 2.days %>
+  data_fim: <%= Time.current + 2.days + 2.hours %>
+  local: "Auditório Paroquial"
 
-one:
-  titulo: MyString
-  descricao: MyText
-  data_inicio: 2026-05-25 21:08:28
-  data_fim: 2026-05-25 21:08:28
-  local: MyString
-  discarded_at: 2026-05-25 21:08:28
-
-two:
-  titulo: MyString
-  descricao: MyText
-  data_inicio: 2026-05-25 21:08:28
-  data_fim: 2026-05-25 21:08:28
-  local: MyString
-  discarded_at: 2026-05-25 21:08:28
+past_event:
+  titulo: "Formação de Catequistas Antiga"
+  descricao: "Estudo do catecismo"
+  data_inicio: <%= Time.current - 2.days %>
+  data_fim: <%= Time.current - 2.days + 2.hours %>
+  local: "Salão Paroquial"

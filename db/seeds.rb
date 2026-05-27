@@ -2,13 +2,23 @@
 # development, test). The code here should be idempotent so that it can be executed at any point in every environment.
 # The data can then be loaded with the bin/rails db:seed command (or created alongside the database with db:setup).
 
-# Create Admin/Coordinator User
+# Create Admin/Coordinator User (admin: false)
 admin = User.find_or_initialize_by(email: "coordenacao@cathesystem.com.br")
 admin.nome = "Coordenação de Catequese"
 admin.password = "password123"
 admin.password_confirmation = "password123"
+admin.admin = false
 admin.save!
-puts "Created admin: coordenacao@cathesystem.com.br / password123"
+puts "Created coordinator: coordenacao@cathesystem.com.br / password123"
+
+# Create System Admin/Support User (admin: true)
+sys_admin = User.find_or_initialize_by(email: "admin@cathesystem.com.br")
+sys_admin.nome = "Administrador do Sistema"
+sys_admin.password = "admin123"
+sys_admin.password_confirmation = "admin123"
+sys_admin.admin = true
+sys_admin.save!
+puts "Created system admin: admin@cathesystem.com.br / admin123"
 
 # Create Catequistas
 cat1 = Catequista.find_or_create_by!(

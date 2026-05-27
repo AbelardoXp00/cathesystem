@@ -1,5 +1,6 @@
 class EventosController < ApplicationController
   before_action :set_evento, only: %i[ show edit update discard destroy ]
+  before_action :ensure_evento_not_passed, only: %i[ edit update ]
 
   def index
     @eventos_futuros = Evento.kept.where("data_inicio >= ?", Time.current).order(:data_inicio)
@@ -44,6 +45,12 @@ class EventosController < ApplicationController
   end
 
   private
+    def ensure_evento_not_passed
+      if @evento.passou?
+        redirect_to eventos_path, alert: "Não é possível editar um evento que já passou."
+      end
+    end
+
     def set_evento
       @evento = Evento.kept.find(params[:id])
     end

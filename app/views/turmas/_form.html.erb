@@ -18,7 +18,7 @@
       </div>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
       <div>
         <%= form.label :horario, "Horário", class: "block text-sm font-medium text-slate-300" %>
         <div class="mt-1">
@@ -27,9 +27,16 @@
       </div>
 
       <div>
-        <%= form.label :ano_letivo, "Ano Letivo", class: "block text-sm font-medium text-slate-300" %>
+        <%= form.label :ano_letivo, "Catequese", class: "block text-sm font-medium text-slate-300" %>
         <div class="mt-1">
           <%= form.number_field :ano_letivo, value: turma.ano_letivo || Time.current.year, required: true, class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
+        </div>
+      </div>
+
+      <div>
+        <%= form.label :sala, "Sala", class: "block text-sm font-medium text-slate-300" %>
+        <div class="mt-1">
+          <%= form.text_field :sala, placeholder: "Ex: Sala 02, Auditório", class: "appearance-none block w-full px-3 py-2 border border-slate-800 rounded-lg bg-slate-950 text-white placeholder-slate-500 focus:outline-none focus:ring-yellow-500 focus:border-yellow-500 sm:text-sm" %>
         </div>
       </div>
     </div>

@@ -54,6 +54,6 @@ class TurmasController < ApplicationController
     end
 
     def turma_params
-      params.require(:turma).permit(:nome, :horario, :ano_letivo, :catequista_id)
+      params.require(:turma).permit(:nome, :horario, :ano_letivo, :catequista_id, :sala)
     end
 end
