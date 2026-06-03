@@ -44,7 +44,7 @@ gem "image_processing", "~> 1.2"
 
 # Authentication and Soft Deletes
 gem "devise"
-gem "discard", "~> 1.3"
+gem "discard", "~> 2.0"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
